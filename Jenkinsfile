@@ -5,9 +5,8 @@ pipeline {
     }
 
     options {
-        timestamps()
-        disableConcurrentBuilds()
-    }
+    disableConcurrentBuilds()
+}
 
     environment {
         REPORT_FILE = 'test-report.json'
