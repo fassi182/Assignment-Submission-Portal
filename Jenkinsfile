@@ -12,6 +12,7 @@ pipeline {
         REPORT_FILE = 'test-report.json'
         JUNIT_FILE = 'pytest-results.xml'
         PYTEST_EXIT_CODE = '0'
+        PIP_CACHE_DIR = '/home/jenkins/agent/.cache/pip'
     }
 
     stages {
@@ -63,8 +64,10 @@ pipeline {
     steps {
         sh '''
             python3 -m venv .venv
+
             .venv/bin/python -m pip install \
                 --disable-pip-version-check \
+                --cache-dir "$PIP_CACHE_DIR" \
                 --retries 5 \
                 --timeout 120 \
                 -r requirements.txt
